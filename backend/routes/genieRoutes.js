@@ -1573,7 +1573,11 @@ STRICT RULES:
         }
       });
 
+      console.log("OLLAMA STREAM FINISHED");
+      console.log("ASSISTANT MESSAGE:", assistantMessage);
+
       if (!assistantMessage.tool_calls.length) {
+        console.log("SENDING DONE EVENT");
         sendSSE(res, {
           type: "done",
           reply: streamedReply,
