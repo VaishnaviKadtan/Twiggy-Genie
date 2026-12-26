@@ -19,6 +19,12 @@ const mcpRoutes = require("./mcpRoutes");
 const app = express();
 
 // MIDDLEWARE
+// TEMPORARY REQUEST DEBUG LOG
+app.use((req, res, next) => {
+  console.log("REQUEST RECEIVED:", req.method, req.originalUrl);
+  next();
+});
+
 app.use(cors());
 app.use(express.json());
 
@@ -31,12 +37,6 @@ app.use("/api/restaurants", restaurantRoutes);
 app.use("/api/eval", evalRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/genie-orders", genieOrderRoutes);
-// TEMPORARY REQUEST DEBUG LOG
-app.use((req, res, next) => {
-  console.log("REQUEST RECEIVED:", req.method, req.originalUrl);
-  next();
-});
-
 app.use("/api/genie", genieRoutes);
 
 // MCP ROUTE
